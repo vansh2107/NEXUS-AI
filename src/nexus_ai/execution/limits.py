@@ -13,6 +13,27 @@ except ImportError:
 HAS_RESOURCE: bool = resource is not None
 
 
+# The resource module and its members are looked up once, here, rather
+# than at each call site. The module exists on POSIX and not on Windows,
+# and the two platforms disagree about which members it defines, so the
+# lookups happen through helpers that take the module as an argument. A
+# per-call-site "type: ignore" cannot satisfy both platforms: it is
+# needed where the module is missing and flagged as unused where the
+# member is present.
+def _rlimit(module: Any, constant: str) -> int | None:
+    """Return a resource limit constant, or None where it is absent."""
+    return getattr(module, constant, None)
+
+
+def _setrlimit(module: Any, constant: int, limits: tuple[int, int]) -> None:
+    """Set a resource limit, ignoring platforms that lack the call."""
+    module.setrlimit(constant, limits)
+
+
+RLIMIT_AS: int | None = _rlimit(resource, "RLIMIT_AS") if resource is not None else None
+RLIMIT_CPU: int | None = _rlimit(resource, "RLIMIT_CPU") if resource is not None else None
+
+
 @dataclass
 class ResourceLimits:
     """Resource limits for subprocess execution."""
@@ -29,10 +50,11 @@ class ResourceLimits:
             and platform.system() != "Windows"
             and HAS_RESOURCE
             and resource is not None
+            and RLIMIT_AS is not None
         ):
             try:
                 limit_bytes = self.max_memory_mb * 1024 * 1024
-                resource.setrlimit(resource.RLIMIT_AS, (limit_bytes, limit_bytes))  # type: ignore[attr-defined]
+                _setrlimit(resource, RLIMIT_AS, (limit_bytes, limit_bytes))
             except (ValueError, OSError):
                 # Limit not supported or permission denied
                 pass
@@ -49,10 +71,11 @@ class ResourceLimits:
             and platform.system() != "Windows"
             and HAS_RESOURCE
             and resource is not None
+            and RLIMIT_CPU is not None
         ):
             try:
                 cpu_seconds = max(1, int(self.timeout_seconds * self.max_cpu_percent / 100))
-                resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, cpu_seconds))  # type: ignore[attr-defined]
+                _setrlimit(resource, RLIMIT_CPU, (cpu_seconds, cpu_seconds))
             except (ValueError, OSError):
                 pass
 
