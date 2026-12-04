@@ -1,5 +1,7 @@
 [build-system]
-requires = ["setuptools>=68.0", "wheel"]
+# setuptools>=77 is required: the project uses PEP 639 (`license` as an SPDX
+# expression plus `license-files`), which earlier setuptools releases reject.
+requires = ["setuptools>=77.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -10,14 +12,11 @@ requires-python = ">=3.12"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 authors = [
-    {name = "NEXUS-AI Contributors", email = "nexus-ai@example.com"}
+    {name = "Vansh Gandhi", email = "gandhivansh479@gmail.com"}
 ]
 maintainers = [
-    {name = "NEXUS-AI Maintainers", email = "nexus-ai@example.com"}
+    {name = "Vansh Gandhi", email = "gandhivansh479@gmail.com"}
 ]
-# NOTE: example.com is a reserved placeholder domain (RFC 2606) and cannot
-# receive mail. Replace these with a real contact address before publishing
-# to PyPI, so that PyPI's "Author" and "Maintainer" fields are actionable.
 keywords = [
     "verification",
     "testing",

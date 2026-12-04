@@ -19,11 +19,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `LICENSE` (Apache License 2.0) and `NOTICE` (third-party attribution)
 - Comprehensive `.gitignore` covering caches, build output, generated
   reports, environments, editor state, and credentials
+- GitHub release for `v0.1.0`, matching the first tagged version
 
 ### Changed
 - **Repository restructured**: the package moved from a `NEXUS-AI/` subdirectory
   to the repository root, so `.github/workflows/ci.yml` is now where GitHub
   Actions looks for it. Previously CI would never have run.
+- **Build requirement raised to `setuptools>=77`**: the project declares a
+  PEP 639 SPDX `license` expression together with `license-files`, which
+  setuptools releases before 77 reject during the build. The previous
+  `setuptools>=68.0` floor therefore produced a wheel that could not be
+  built from source on a conforming-but-older setuptools.
+- `pyproject.toml` author and maintainer fields now carry a real contact
+  address instead of the reserved `example.com` placeholder, so the PyPI
+  "Author" and "Maintainer" fields are actionable.
 - **Licensed under Apache License 2.0** (approved 2026-12-02). `pyproject.toml`
   now declares the SPDX expression `Apache-2.0` with `license-files`, and the
   superseded MIT license classifier was removed per PEP 639.
@@ -125,11 +134,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Documented intended use for trusted local repositories only
 - Approval prompt now honours `approval_timeout_seconds` and treats a
   timeout as a decline
-
-## [0.1.0] — Initial Release
-
-- Project foundation: `pyproject.toml`, package structure, CI, schemas
-- CLI commands: `discover`, `run-baseline`, `analyze-tests`, `version`
-- Static test analysis with quality findings
-- JSON/Markdown evidence-based reports
-- 78 unit tests

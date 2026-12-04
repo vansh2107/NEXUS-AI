@@ -1,8 +1,8 @@
 """NEXUS-AI - Independent software verification and behavioural testing engine."""
 
 __version__ = "0.1.0"
-__author__ = "NEXUS-AI Contributors"
-__email__ = "nexus-ai@example.com"
+__author__ = "Vansh Gandhi"
+__email__ = "gandhivansh479@gmail.com"
 __license__ = "Apache-2.0"
 
 __all__ = [
