@@ -80,8 +80,11 @@ with a reason rather than reporting empty results as success.
 ### From PyPI
 
 ```bash
-pip install nexus-ai
+pip install nexus-veritas
 ```
+
+The distribution is named `nexus-veritas`; the CLI command it installs is
+still `nexus-ai`.
 
 ### From source
 

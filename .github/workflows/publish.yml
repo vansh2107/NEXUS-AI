@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: pypi
-      url: https://pypi.org/p/nexus-ai
+      url: https://pypi.org/p/nexus-veritas
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

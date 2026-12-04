@@ -33,6 +33,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `pyproject.toml` author and maintainer fields now carry a real contact
   address instead of the reserved `example.com` placeholder, so the PyPI
   "Author" and "Maintainer" fields are actionable.
+- **The PyPI distribution is named `nexus-veritas`.** The `nexus-ai` name was
+  rejected by PyPI as too similar to existing projects, so the distribution
+  was renamed. The installed CLI command is still `nexus-ai`, and the
+  importable package is still `nexus_ai`.
 - **Licensed under Apache License 2.0** (approved 2026-12-02). `pyproject.toml`
   now declares the SPDX expression `Apache-2.0` with `license-files`, and the
   superseded MIT license classifier was removed per PEP 639.
