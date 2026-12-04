@@ -1,0 +1,379 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nexus-ai.org/schemas/config-v1.json",
+  "title": "NEXUS-AI Configuration",
+  "description": "Versioned configuration format for NEXUS-AI verification runs",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project",
+    "test_execution",
+    "verification",
+    "resource_limits",
+    "output",
+    "execution_approval"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "Configuration schema version"
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "python_version",
+        "source_directories",
+        "test_directories",
+        "exclude_patterns"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Path to the project root (relative or absolute)"
+        },
+        "python_version": {
+          "type": "string",
+          "description": "Required Python version (e.g., '3.12', '3.13')"
+        },
+        "source_directories": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Directories containing source code to analyze",
+          "minItems": 1
+        },
+        "test_directories": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Directories containing test files",
+          "minItems": 1
+        },
+        "exclude_patterns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Glob patterns for files/directories to exclude from analysis",
+          "default": ["**/__pycache__/**", "**/.venv/**", "**/venv/**", "**/env/**", "**/*.pyc"]
+        }
+      }
+    },
+    "test_execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command",
+        "timeout_seconds",
+        "max_output_bytes",
+        "capture_coverage",
+        "working_directory",
+        "environment_variables"
+      ],
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "Command to run baseline tests (e.g., 'pytest', 'python -m pytest')"
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600,
+          "default": 300,
+          "description": "Maximum time to allow for baseline test execution"
+        },
+        "max_output_bytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 104857600,
+          "default": 1048576,
+          "description": "Maximum bytes to capture from stdout/stderr"
+        },
+        "capture_coverage": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to capture coverage data during baseline run"
+        },
+        "working_directory": {
+          "type": ["string", "null"],
+          "description": "Working directory for test execution (default: project root)"
+        },
+        "environment_variables": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "Additional environment variables for test execution"
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "property_based",
+        "metamorphic",
+        "mutation",
+        "static_analysis"
+      ],
+      "properties": {
+        "property_based": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "properties_file",
+            "max_examples_per_property",
+            "phases",
+            "deadline_ms",
+            "seed"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "properties_file": {
+              "type": "string",
+              "description": "Path to properties configuration file (YAML/JSON)"
+            },
+            "max_examples_per_property": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000,
+              "default": 100,
+              "description": "Maximum examples to generate per property"
+            },
+            "phases": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": ["explicit", "reuse", "generate", "shrink", "target"]
+              },
+              "default": ["explicit", "reuse", "generate", "shrink"],
+              "description": "Hypothesis phases to run"
+            },
+            "deadline_ms": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 60000,
+              "default": 5000,
+              "description": "Deadline for each test example in milliseconds"
+            },
+            "seed": {
+              "type": ["integer", "null"],
+              "description": "Random seed for reproducibility (null = random)"
+            }
+          }
+        },
+        "metamorphic": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "relations_file",
+            "max_examples_per_relation",
+            "seed"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "relations_file": {
+              "type": "string",
+              "description": "Path to metamorphic relations configuration file"
+            },
+            "max_examples_per_relation": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 50,
+              "description": "Maximum examples to test per relation"
+            },
+            "seed": {
+              "type": ["integer", "null"],
+              "description": "Random seed for reproducibility"
+            }
+          }
+        },
+        "mutation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "target_paths",
+            "operators",
+            "max_mutants",
+            "timeout_per_mutant_seconds",
+            "parallel_workers",
+            "seed"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "target_paths": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Paths to mutate (files or directories)",
+              "minItems": 1
+            },
+            "operators": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Mutation operators to apply (e.g., 'AOR', 'LCR', 'ROR', 'UOI')",
+              "minItems": 1
+            },
+            "max_mutants": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000,
+              "default": 100,
+              "description": "Maximum mutants to generate and test"
+            },
+            "timeout_per_mutant_seconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 300,
+              "default": 30,
+              "description": "Timeout for testing each mutant"
+            },
+            "parallel_workers": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64,
+              "default": 1,
+              "description": "Number of parallel workers for mutation testing"
+            },
+            "seed": {
+              "type": ["integer", "null"],
+              "description": "Random seed for reproducibility"
+            }
+          }
+        },
+        "static_analysis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "checks"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "checks": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Static analysis checks to run",
+              "default": []
+            }
+          }
+        }
+      }
+    },
+    "resource_limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_total_duration_seconds",
+        "max_memory_mb",
+        "max_cpu_percent",
+        "temp_directory"
+      ],
+      "properties": {
+        "max_total_duration_seconds": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 86400,
+          "default": 1800,
+          "description": "Maximum total duration for entire verification run"
+        },
+        "max_memory_mb": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 65536,
+          "default": 2048,
+          "description": "Maximum memory usage in MB"
+        },
+        "max_cpu_percent": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 100,
+          "default": 80,
+          "description": "Maximum CPU usage percentage"
+        },
+        "temp_directory": {
+          "type": ["string", "null"],
+          "description": "Directory for temporary files (default: system temp)"
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "report_formats",
+        "report_directory",
+        "include_artifacts",
+        "log_level"
+      ],
+      "properties": {
+        "report_formats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["json", "markdown", "html"]
+          },
+          "minItems": 1,
+          "default": ["json", "markdown"],
+          "description": "Report output formats"
+        },
+        "report_directory": {
+          "type": "string",
+          "description": "Directory to write reports (default: ./reports)"
+        },
+        "include_artifacts": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to include reproduction artifacts in output"
+        },
+        "log_level": {
+          "type": "string",
+          "enum": ["DEBUG", "INFO", "WARNING", "ERROR"],
+          "default": "INFO",
+          "description": "Logging verbosity"
+        }
+      }
+    },
+    "execution_approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "require_explicit_approval",
+        "approval_timeout_seconds",
+        "allow_unattended"
+      ],
+      "properties": {
+        "require_explicit_approval": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to require user confirmation before executing project code"
+        },
+        "approval_timeout_seconds": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 3600,
+          "default": 60,
+          "description": "Timeout for approval prompt"
+        },
+        "allow_unattended": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow running without interactive approval (for CI)"
+        }
+      }
+    }
+  }
+}

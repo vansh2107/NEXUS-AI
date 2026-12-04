@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flat-layout-project"
+version = "1.0.0"
+description = "A sample flat-layout Python project"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["flatpkg*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

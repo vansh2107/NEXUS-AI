@@ -1,0 +1,313 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-ai"
+description = "Independent software verification and behavioural testing engine for Python projects"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+    {name = "NEXUS-AI Contributors", email = "nexus-ai@example.com"}
+]
+maintainers = [
+    {name = "NEXUS-AI Maintainers", email = "nexus-ai@example.com"}
+]
+# NOTE: example.com is a reserved placeholder domain (RFC 2606) and cannot
+# receive mail. Replace these with a real contact address before publishing
+# to PyPI, so that PyPI's "Author" and "Maintainer" fields are actionable.
+keywords = [
+    "verification",
+    "testing",
+    "property-based-testing",
+    "mutation-testing",
+    "metamorphic-testing",
+    "software-quality"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Software Development :: Quality Assurance",
+    "Typing :: Typed",
+]
+# Note: the "License :: OSI Approved :: Apache Software License" classifier is
+# intentionally absent. PEP 639 supersedes license classifiers with the SPDX
+# `license` expression above, and setuptools rejects both together.
+dependencies = [
+    "pytest>=8.0",
+    "hypothesis>=6.100",
+    "coverage>=7.0",
+    "typer>=0.12",
+    "rich>=13.0",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "jsonschema>=4.20",
+    "psutil>=5.9",
+    "cosmic-ray>=8.9.0",
+    "toml>=0.10",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.5.0",
+    "mypy>=1.10",
+    "pytest-cov>=4.0",
+    "pytest-mock>=3.14",
+    "pre-commit>=3.0",
+    "types-setuptools>=68.0",
+    "types-psutil>=5.9",
+]
+test = [
+    "pytest>=8.0",
+    "pytest-cov>=4.0",
+    "pytest-mock>=3.14",
+    "hypothesis>=6.100",
+]
+docs = [
+    "mkdocs>=1.5",
+    "mkdocs-material>=9.0",
+    "mkdocstrings[python]>=0.25",
+]
+
+[project.urls]
+Homepage = "https://github.com/vansh2107/NEXUS-AI"
+Repository = "https://github.com/vansh2107/NEXUS-AI"
+Issues = "https://github.com/vansh2107/NEXUS-AI/issues"
+Changelog = "https://github.com/vansh2107/NEXUS-AI/blob/main/CHANGELOG.md"
+# Design documents and ADRs live in SOURCE/. A hosted documentation site is
+# not set up yet; point at the source of truth rather than a dead URL.
+Documentation = "https://github.com/vansh2107/NEXUS-AI/tree/main/SOURCE"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["nexus_ai*"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.package-data]
+# JSON schemas must ship inside the wheel: the installed CLI validates every
+# config and report against them, so a wheel without them is unusable.
+nexus_ai = ["py.typed", "schemas/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--tb=short",
+    "-q",
+    "--ignore=tests/fixtures",
+]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "slow: Slow tests",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    # The package exposes domain models named TestType, TestFile,
+    # TestFramework, TestFunction, TestFinding and TestFileVisitor. They are
+    # not pytest test classes; pytest merely warns that it cannot collect
+    # them when a test module imports them.
+    "ignore::pytest.PytestCollectionWarning",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+# Fixture projects are deliberately broken (malformed TOML, syntax errors,
+# import errors) and are test data, not code to lint. They must be excluded
+# with extend-exclude: ruff only matches plain `exclude` entries against
+# basenames, so a nested path needs extend-exclude to take effect.
+extend-exclude = [
+    "tests/fixtures",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "DTZ", # flake8-datetimez
+    "T10", # flake8-debugger
+    "PTH", # flake8-use-pathlib
+    "ERA", # eradicate
+    "PL",  # pylint
+    "TRY", # tryceratops
+    "ARG", # flake8-unused-arguments
+    "RUF", # ruff-specific
+]
+ignore = [
+    # Typer's documented API requires function calls in argument defaults
+    # (typer.Argument / typer.Option). This is the intended usage.
+    "B008",
+    # Imports are deliberately function-local: they keep optional heavy
+    # dependencies (cosmic_ray, toml) out of import time and avoid cycles.
+    "PLC0415",
+    # Long lines are permitted in generated SQL and in report templates.
+    "E501",
+    # Magic values are used for readable numeric comparisons throughout the
+    # analysis thresholds.
+    "PLR2004",
+    # Exception messages are raised as plain strings on purpose.
+    "TRY003",
+    # `raise` inside `try` is used to abort cleanly before cleanup.
+    "TRY301",
+    # try/except/else is not required where the else branch is trivial.
+    "TRY300",
+    # Deliberate: classes with many collaborators or long dispatch tables.
+    "PLR0911",
+    "PLR0912",
+    "PLR0913",
+    "PLR0915",
+    "PLR0917",
+    # Unused arguments are kept for interface symmetry and future use.
+    "ARG001",
+    "ARG002",
+    "ARG003",
+    # `__all__` is kept in human-readable grouping order.
+    "RUF022",
+    # str-based enums are used for JSON serialization compatibility.
+    "UP042",
+    # Class-level constant tables are intentionally mutable mappings.
+    "RUF012",
+]
+
+exclude = [
+    ".git",
+    ".venv",
+    "build",
+    "dist",
+    "*.egg-info",
+    "htmlcov",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".ruff_cache",
+    "data",
+    "artifacts",
+    "reports",
+]
+fixable = ["I", "F", "E", "W", "UP", "B", "C4", "DTZ", "T10", "PTH", "ERA", "PL", "TRY", "ARG"]
+unfixable = []
+
+[tool.ruff.lint.per-file-ignores]
+# The CLI uses typer's declarative style throughout.
+"src/nexus_ai/cli/commands.py" = ["B008"]
+# Tests may use local names for readability.
+"tests/*" = ["PLR2004", "ARG001"]
+
+[tool.ruff.format]
+indent-style = "space"
+line-ending = "lf"
+docstring-code-format = true
+docstring-code-line-length = 88
+# Ruff formats Python code blocks inside Markdown by default. The design
+# documents under SOURCE/ are prose with illustrative snippets and must keep
+# their original layout.
+exclude = ["SOURCE/*.md"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["nexus_ai"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+implicit_reexport = true
+enable_error_code = ["ignore-without-code"]
+# `mypy_path` + `explicit_package_bases` keep `src/nexus_ai` resolvable as a
+# single module tree; without it mypy reports "Source file found twice under
+# different module names" for every file.
+mypy_path = "src"
+exclude = [
+    ".venv",
+    "build",
+    "dist",
+    ".*\\.egg-info",
+    "htmlcov",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".ruff_cache",
+    "data",
+    "artifacts",
+    "reports",
+    "tests/fixtures",
+]
+namespace_packages = true
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+# cosmic-ray ships no type information (no py.typed marker and no stubs).
+# Its API is used at runtime only, so missing stubs are not an error.
+# `cosmic_ray.*` matches submodules such as cosmic_ray.work_db.
+module = [
+    "cosmic_ray.*",
+]
+ignore_missing_imports = true
+follow_untyped_imports = true
+
+[tool.coverage.run]
+source = ["src/nexus_ai"]
+omit = [
+    "tests/*",
+    "*/conftest.py",
+    "*/__init__.py",
+]
+branch = true
+parallel = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
+precision = 2
+show_missing = true
+skip_covered = false
+
+[project.scripts]
+nexus-ai = "nexus_ai.cli.main:main"
+
+[tool.typer]
+# CLI entry point defined in project.scripts
+
+[tool.hypothesis]
+# Deterministic by default for reproducibility
+database = "sqlite:///.hypothesis/examples.db"
+deadline = 5000
+max_examples = 100
+phases = ["explicit", "reuse", "generate", "shrink"]
+suppress_health_check = [
+    "data_too_large",
+    "filter_too_much",
+    "too_slow",
+]
+verbosity = "verbose"
+
+[tool.setuptools.dynamic]
+version = {attr = "nexus_ai.__version__"}

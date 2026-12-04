@@ -1,0 +1,9 @@
+[cosmic-ray]
+module-path = "src/mathlib"
+timeout = 30
+test-command = "python -m pytest tests/"
+
+[cosmic-ray.distributor]
+name = "local"
+
+# No operators section = use all operators with default arguments

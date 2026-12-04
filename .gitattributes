@@ -1,0 +1,33 @@
+# Normalize line endings: check out LF everywhere, commit LF everywhere.
+# Without this, Windows checkouts (core.autocrlf=true) rewrite every file's
+# line endings and produce whole-file diffs.
+* text=auto eol=lf
+
+# Files that must keep CRLF on checkout (Windows-native scripts).
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files — never diffed, never line-ending converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.whl binary
+*.tar.gz binary
+*.so binary
+*.dylib binary
+*.dll binary
+*.pyd binary
+*.exe binary
+
+# Generated and vendored files that should not be modified.
+src/nexus_ai/schemas/*.json linguist-generated=true
+SOURCE/schemas/*.json linguist-generated=true
+
+# Mark files as generated for GitHub's language statistics.
+*.md linguist-documentation

@@ -1,0 +1,109 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Type checkers / linters
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# Environments
+.env
+.env.*
+!.env.example
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Sphinx documentation
+docs/_build/
+
+# mypy / typeshed
+.mypy_cache/
+
+# Local tool and assistant artifacts
+.freebuff/
+.claude/
+.cursor/
+.aider*
+
+# NEXUS-AI generated output
+# Reports are run artifacts and contain absolute local paths.
+reports/
+artifacts/
+data/raw/
+data/processed/
+*.sqlite
+*.db
+final_test.json
+test_analysis_output.json
+nexus-ai-report-*.json
+nexus-ai-report-*.md
+nexus-ai-mutation-*.json
+nexus-ai-mutation-*.md
+nexus-ai-mutation-dryrun.json
+
+# Credentials and keys — never commit these
+secrets/
+secrets.*
+*_secrets.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+.netrc
+credentials.json
+service-account*.json

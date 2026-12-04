@@ -1,0 +1,374 @@
+{
+  "summary": {
+    "total_mutations": 20,
+    "killed": 20,
+    "survived": 0,
+    "timeout": 0,
+    "error": 0,
+    "mutation_score": 100.0
+  },
+  "mutations": [
+    {
+      "mutation_id": "AOR_0001",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 19,
+      "column": 11,
+      "end_line": 19,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a + b",
+      "mutated_code": "a - b"
+    },
+    {
+      "mutation_id": "AOR_0002",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 19,
+      "column": 11,
+      "end_line": 19,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a + b",
+      "mutated_code": "a * b"
+    },
+    {
+      "mutation_id": "AOR_0003",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 19,
+      "column": 11,
+      "end_line": 19,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a + b",
+      "mutated_code": "a / b"
+    },
+    {
+      "mutation_id": "AOR_0004",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 19,
+      "column": 11,
+      "end_line": 19,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a + b",
+      "mutated_code": "a // b"
+    },
+    {
+      "mutation_id": "AOR_0005",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 19,
+      "column": 11,
+      "end_line": 19,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a + b",
+      "mutated_code": "a % b"
+    },
+    {
+      "mutation_id": "AOR_0006",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 19,
+      "column": 11,
+      "end_line": 19,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a + b",
+      "mutated_code": "a ** b"
+    },
+    {
+      "mutation_id": "AOR_0007",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 24,
+      "column": 11,
+      "end_line": 24,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a - b",
+      "mutated_code": "a + b"
+    },
+    {
+      "mutation_id": "AOR_0008",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 24,
+      "column": 11,
+      "end_line": 24,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a - b",
+      "mutated_code": "a * b"
+    },
+    {
+      "mutation_id": "AOR_0009",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 24,
+      "column": 11,
+      "end_line": 24,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a - b",
+      "mutated_code": "a / b"
+    },
+    {
+      "mutation_id": "AOR_0010",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 24,
+      "column": 11,
+      "end_line": 24,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a - b",
+      "mutated_code": "a // b"
+    },
+    {
+      "mutation_id": "AOR_0011",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 24,
+      "column": 11,
+      "end_line": 24,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a - b",
+      "mutated_code": "a % b"
+    },
+    {
+      "mutation_id": "AOR_0012",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 24,
+      "column": 11,
+      "end_line": 24,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a - b",
+      "mutated_code": "a ** b"
+    },
+    {
+      "mutation_id": "AOR_0013",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 29,
+      "column": 11,
+      "end_line": 29,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a * b",
+      "mutated_code": "a + b"
+    },
+    {
+      "mutation_id": "AOR_0014",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 29,
+      "column": 11,
+      "end_line": 29,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a * b",
+      "mutated_code": "a - b"
+    },
+    {
+      "mutation_id": "AOR_0015",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 29,
+      "column": 11,
+      "end_line": 29,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a * b",
+      "mutated_code": "a / b"
+    },
+    {
+      "mutation_id": "AOR_0016",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 29,
+      "column": 11,
+      "end_line": 29,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a * b",
+      "mutated_code": "a // b"
+    },
+    {
+      "mutation_id": "AOR_0017",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 29,
+      "column": 11,
+      "end_line": 29,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a * b",
+      "mutated_code": "a % b"
+    },
+    {
+      "mutation_id": "AOR_0018",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 29,
+      "column": 11,
+      "end_line": 29,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a * b",
+      "mutated_code": "a ** b"
+    },
+    {
+      "mutation_id": "AOR_0019",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 36,
+      "column": 11,
+      "end_line": 36,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a / b",
+      "mutated_code": "a + b"
+    },
+    {
+      "mutation_id": "AOR_0020",
+      "source_file": "src\\calculator\\__init__.py",
+      "line": 36,
+      "column": 11,
+      "end_line": 36,
+      "end_column": 16,
+      "operator": "AOR",
+      "original_code": "a / b",
+      "mutated_code": "a - b"
+    }
+  ],
+  "results": [
+    {
+      "mutation_id": "AOR_0001",
+      "status": "killed",
+      "test_output": "F..............                                                          [100%]\n================================== FAILURES ===================================\n___________________________ TestArithmetic.test_add ___________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:17: in test_add\n    assert add(2, 3) == 5\nE   assert -1 == 5\nE    +  where -1 = add(2, 3)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_add - assert -1 == 5\n1 failed, 14 passed in 0.46s\n",
+      "duration_seconds": 1.4541246891021729,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0002",
+      "status": "killed",
+      "test_output": "F..............                                                          [100%]\n================================== FAILURES ===================================\n___________________________ TestArithmetic.test_add ___________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:17: in test_add\n    assert add(2, 3) == 5\nE   assert 6 == 5\nE    +  where 6 = add(2, 3)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_add - assert 6 == 5\n1 failed, 14 passed in 0.48s\n",
+      "duration_seconds": 1.4010059833526611,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0003",
+      "status": "killed",
+      "test_output": "F..............                                                          [100%]\n================================== FAILURES ===================================\n___________________________ TestArithmetic.test_add ___________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:17: in test_add\n    assert add(2, 3) == 5\nE   assert 0.6666666666666666 == 5\nE    +  where 0.6666666666666666 = add(2, 3)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_add - assert 0.66666666...\n1 failed, 14 passed in 0.53s\n",
+      "duration_seconds": 1.455118179321289,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0004",
+      "status": "killed",
+      "test_output": "F..............                                                          [100%]\n================================== FAILURES ===================================\n___________________________ TestArithmetic.test_add ___________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:17: in test_add\n    assert add(2, 3) == 5\nE   assert 0 == 5\nE    +  where 0 = add(2, 3)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_add - assert 0 == 5\n1 failed, 14 passed in 0.47s\n",
+      "duration_seconds": 1.4255492687225342,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0005",
+      "status": "killed",
+      "test_output": "F..............                                                          [100%]\n================================== FAILURES ===================================\n___________________________ TestArithmetic.test_add ___________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:17: in test_add\n    assert add(2, 3) == 5\nE   assert 2 == 5\nE    +  where 2 = add(2, 3)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_add - assert 2 == 5\n1 failed, 14 passed in 0.47s\n",
+      "duration_seconds": 1.4290359020233154,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0006",
+      "status": "killed",
+      "test_output": "F..............                                                          [100%]\n================================== FAILURES ===================================\n___________________________ TestArithmetic.test_add ___________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:17: in test_add\n    assert add(2, 3) == 5\nE   assert 8 == 5\nE    +  where 8 = add(2, 3)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_add - assert 8 == 5\n1 failed, 14 passed in 0.65s\n",
+      "duration_seconds": 1.7975707054138184,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0007",
+      "status": "killed",
+      "test_output": ".F.............                                                          [100%]\n================================== FAILURES ===================================\n________________________ TestArithmetic.test_subtract _________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:23: in test_subtract\n    assert subtract(5, 3) == 2\nE   assert 8 == 2\nE    +  where 8 = subtract(5, 3)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_subtract - assert 8 == 2\n1 failed, 14 passed in 0.63s\n",
+      "duration_seconds": 2.0257833003997803,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0008",
+      "status": "killed",
+      "test_output": ".F.............                                                          [100%]\n================================== FAILURES ===================================\n________________________ TestArithmetic.test_subtract _________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:23: in test_subtract\n    assert subtract(5, 3) == 2\nE   assert 15 == 2\nE    +  where 15 = subtract(5, 3)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_subtract - assert 15 == 2\n1 failed, 14 passed in 0.61s\n",
+      "duration_seconds": 1.8958415985107422,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0009",
+      "status": "killed",
+      "test_output": ".F.............                                                          [100%]\n================================== FAILURES ===================================\n________________________ TestArithmetic.test_subtract _________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:23: in test_subtract\n    assert subtract(5, 3) == 2\nE   assert 1.6666666666666667 == 2\nE    +  where 1.6666666666666667 = subtract(5, 3)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_subtract - assert 1.666...\n1 failed, 14 passed in 0.87s\n",
+      "duration_seconds": 2.2544195652008057,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0010",
+      "status": "killed",
+      "test_output": ".F.............                                                          [100%]\n================================== FAILURES ===================================\n________________________ TestArithmetic.test_subtract _________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:23: in test_subtract\n    assert subtract(5, 3) == 2\nE   assert 1 == 2\nE    +  where 1 = subtract(5, 3)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_subtract - assert 1 == 2\n1 failed, 14 passed in 0.84s\n",
+      "duration_seconds": 2.5196404457092285,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0011",
+      "status": "killed",
+      "test_output": ".F.............                                                          [100%]\n================================== FAILURES ===================================\n________________________ TestArithmetic.test_subtract _________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:24: in test_subtract\n    assert subtract(0, 5) == -5\nE   assert 0 == -5\nE    +  where 0 = subtract(0, 5)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_subtract - assert 0 == -5\n1 failed, 14 passed in 0.97s\n",
+      "duration_seconds": 2.397106409072876,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0012",
+      "status": "killed",
+      "test_output": ".F.............                                                          [100%]\n================================== FAILURES ===================================\n________________________ TestArithmetic.test_subtract _________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:23: in test_subtract\n    assert subtract(5, 3) == 2\nE   assert 125 == 2\nE    +  where 125 = subtract(5, 3)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_subtract - assert 125 == 2\n1 failed, 14 passed in 0.91s\n",
+      "duration_seconds": 2.8924431800842285,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0013",
+      "status": "killed",
+      "test_output": "..F............                                                          [100%]\n================================== FAILURES ===================================\n________________________ TestArithmetic.test_multiply _________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:28: in test_multiply\n    assert multiply(3, 4) == 12\nE   assert 7 == 12\nE    +  where 7 = multiply(3, 4)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_multiply - assert 7 == 12\n1 failed, 14 passed in 0.71s\n",
+      "duration_seconds": 2.134606122970581,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0014",
+      "status": "killed",
+      "test_output": "..F............                                                          [100%]\n================================== FAILURES ===================================\n________________________ TestArithmetic.test_multiply _________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:28: in test_multiply\n    assert multiply(3, 4) == 12\nE   assert -1 == 12\nE    +  where -1 = multiply(3, 4)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_multiply - assert -1 == 12\n1 failed, 14 passed in 1.03s\n",
+      "duration_seconds": 3.083566427230835,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0015",
+      "status": "killed",
+      "test_output": "..F............                                                          [100%]\n================================== FAILURES ===================================\n________________________ TestArithmetic.test_multiply _________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:28: in test_multiply\n    assert multiply(3, 4) == 12\nE   assert 0.75 == 12\nE    +  where 0.75 = multiply(3, 4)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_multiply - assert 0.75 ...\n1 failed, 14 passed in 0.90s\n",
+      "duration_seconds": 2.7790112495422363,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0016",
+      "status": "killed",
+      "test_output": "..F............                                                          [100%]\n================================== FAILURES ===================================\n________________________ TestArithmetic.test_multiply _________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:28: in test_multiply\n    assert multiply(3, 4) == 12\nE   assert 0 == 12\nE    +  where 0 = multiply(3, 4)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_multiply - assert 0 == 12\n1 failed, 14 passed in 0.89s\n",
+      "duration_seconds": 2.7249276638031006,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0017",
+      "status": "killed",
+      "test_output": "..F............                                                          [100%]\n================================== FAILURES ===================================\n________________________ TestArithmetic.test_multiply _________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:28: in test_multiply\n    assert multiply(3, 4) == 12\nE   assert 3 == 12\nE    +  where 3 = multiply(3, 4)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_multiply - assert 3 == 12\n1 failed, 14 passed in 1.00s\n",
+      "duration_seconds": 2.8599016666412354,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0018",
+      "status": "killed",
+      "test_output": "..F............                                                          [100%]\n================================== FAILURES ===================================\n________________________ TestArithmetic.test_multiply _________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:28: in test_multiply\n    assert multiply(3, 4) == 12\nE   assert 81 == 12\nE    +  where 81 = multiply(3, 4)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_multiply - assert 81 == 12\n1 failed, 14 passed in 0.83s\n",
+      "duration_seconds": 3.061338424682617,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0019",
+      "status": "killed",
+      "test_output": "...F...........                                                          [100%]\n================================== FAILURES ===================================\n_________________________ TestArithmetic.test_divide __________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:33: in test_divide\n    assert divide(10, 2) == 5\nE   assert 12 == 5\nE    +  where 12 = divide(10, 2)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_divide - assert 12 == 5\n1 failed, 14 passed in 0.73s\n",
+      "duration_seconds": 2.319948673248291,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "AOR_0020",
+      "status": "killed",
+      "test_output": "...F...........                                                          [100%]\n================================== FAILURES ===================================\n_________________________ TestArithmetic.test_divide __________________________\nC:\\testing\\Project Nexus\\NEXUS-AI\\tests\\fixtures\\controlled_benchmark\\tests\\test_calculator.py:33: in test_divide\n    assert divide(10, 2) == 5\nE   assert 8 == 5\nE    +  where 8 = divide(10, 2)\n=========================== short test summary info ===========================\nFAILED tests/test_calculator.py::TestArithmetic::test_divide - assert 8 == 5\n1 failed, 14 passed in 0.94s\n",
+      "duration_seconds": 3.1916491985321045,
+      "exit_code": 1
+    }
+  ]
+}

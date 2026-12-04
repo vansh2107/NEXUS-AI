@@ -1,0 +1,726 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nexus-ai.org/schemas/report-v2.json",
+  "title": "NEXUS-AI Verification Report",
+  "description": "Versioned JSON Schema for NEXUS-AI verification reports. Distinguishes observed facts from inferred findings. Version 2 adds test suite intelligence analysis.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_metadata",
+    "environment",
+    "baseline_results",
+    "verification_methods",
+    "findings",
+    "reproduction_info",
+    "inconclusive_results",
+    "skipped_checks",
+    "runtime_measurements",
+    "evidence_limitations",
+    "test_suite_analysis"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "2.0.0",
+      "description": "Schema version for this report format"
+    },
+    "run_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "timestamp_utc",
+        "nexus_ai_version",
+        "project_path_hash",
+        "source_revision",
+        "command_invoked",
+        "configuration_hash"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Unique identifier for this verification run"
+        },
+        "timestamp_utc": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 UTC timestamp when run started"
+        },
+        "nexus_ai_version": {
+          "type": "string",
+          "description": "Version of NEXUS-AI that produced this report"
+        },
+        "project_path_hash": {
+          "type": "string",
+          "description": "SHA256 hash of project path (avoids storing sensitive absolute paths)"
+        },
+        "source_revision": {
+          "type": "string",
+          "description": "Git commit hash or version identifier of scanned source"
+        },
+        "command_invoked": {
+          "type": "string",
+          "description": "Full command line that invoked this run"
+        },
+        "configuration_hash": {
+          "type": "string",
+          "description": "SHA256 hash of the configuration used"
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "python_version",
+        "platform",
+        "dependencies",
+        "hostname_hash",
+        "cpu_count",
+        "memory_total_gb"
+      ],
+      "properties": {
+        "python_version": {
+          "type": "string",
+          "description": "Python version (e.g., '3.12.4')"
+        },
+        "platform": {
+          "type": "string",
+          "description": "Platform identifier (e.g., 'linux', 'darwin', 'win32')"
+        },
+        "dependencies": {
+          "type": "object",
+          "description": "Key dependency versions used in this run",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "hostname_hash": {
+          "type": "string",
+          "description": "SHA256 hash of hostname (avoids storing identifying info)"
+        },
+        "cpu_count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of CPU cores available"
+        },
+        "memory_total_gb": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Total system memory in GB"
+        }
+      }
+    },
+    "baseline_results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "test_command",
+        "exit_code",
+        "duration_seconds",
+        "tests_collected",
+        "tests_passed",
+        "tests_failed",
+        "tests_skipped",
+        "tests_error",
+        "stdout_truncated",
+        "stderr_truncated",
+        "coverage_data"
+      ],
+      "properties": {
+        "test_command": {
+          "type": "string",
+          "description": "Command used to run baseline tests"
+        },
+        "exit_code": {
+          "type": "integer",
+          "description": "Exit code of baseline test run"
+        },
+        "duration_seconds": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Duration of baseline test run in seconds"
+        },
+        "tests_collected": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total number of tests collected"
+        },
+        "tests_passed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of tests that passed"
+        },
+        "tests_failed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of tests that failed"
+        },
+        "tests_skipped": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of tests skipped"
+        },
+        "tests_error": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of tests with errors"
+        },
+        "stdout_truncated": {
+          "type": "boolean",
+          "description": "Whether stdout was truncated due to size limits"
+        },
+        "stderr_truncated": {
+          "type": "boolean",
+          "description": "Whether stderr was truncated due to size limits"
+        },
+        "coverage_data": {
+          "type": "object",
+          "description": "Coverage information if available",
+          "additionalProperties": false,
+          "properties": {
+            "captured": {
+              "type": "boolean",
+              "description": "Whether coverage was measured during this run. False means coverage data was not collected."
+            },
+            "line_coverage_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "branch_coverage_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "files_measured": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "verification_methods": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "property_based",
+        "metamorphic",
+        "mutation",
+        "static_analysis"
+      ],
+      "properties": {
+        "property_based": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "properties_checked", "results"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "properties_checked": { "type": "integer", "minimum": 0 },
+            "results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["property_id", "property_name", "status", "examples_tested", "failures"],
+                "properties": {
+                  "property_id": { "type": "string" },
+                  "property_name": { "type": "string" },
+                  "status": { "type": "string", "enum": ["passed", "failed", "error", "skipped"] },
+                  "examples_tested": { "type": "integer", "minimum": 0 },
+                  "failures": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["example", "seed", "minimized_example", "reproduction_command"],
+                      "properties": {
+                        "example": { "type": "object", "description": "Failing example input" },
+                        "seed": { "type": "string", "description": "Hypothesis seed for reproduction" },
+                        "minimized_example": { "type": "object", "description": "Minimized failing example" },
+                        "reproduction_command": { "type": "string", "description": "Command to reproduce this failure" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "metamorphic": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "relations_checked", "results"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "relations_checked": { "type": "integer", "minimum": 0 },
+            "results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["relation_id", "relation_name", "transformation", "expected_relationship", "status", "counterexamples"],
+                "properties": {
+                  "relation_id": { "type": "string" },
+                  "relation_name": { "type": "string" },
+                  "transformation": { "type": "string", "description": "Description of the input transformation" },
+                  "expected_relationship": { "type": "string", "description": "Expected relationship between original and transformed outputs" },
+                  "status": { "type": "string", "enum": ["passed", "failed", "error", "skipped"] },
+                  "counterexamples": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["original_input", "transformed_input", "original_output", "transformed_output", "reproduction_command"],
+                      "properties": {
+                        "original_input": { "type": "object" },
+                        "transformed_input": { "type": "object" },
+                        "original_output": { "type": "object" },
+                        "transformed_output": { "type": "object" },
+                        "reproduction_command": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "mutation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "mutants_generated", "mutants_tested", "results"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "mutants_generated": { "type": "integer", "minimum": 0 },
+            "mutants_tested": { "type": "integer", "minimum": 0 },
+            "results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["mutant_id", "location", "operator", "original_code", "mutated_code", "status", "killing_test"],
+                "properties": {
+                  "mutant_id": { "type": "string" },
+                  "location": { "type": "string", "description": "File and line number of mutation" },
+                  "operator": { "type": "string", "description": "Mutation operator applied (e.g., 'AOR', 'LCR', 'ROR')" },
+                  "original_code": { "type": "string" },
+                  "mutated_code": { "type": "string" },
+                  "status": { "type": "string", "enum": ["killed", "survived", "timeout", "invalid", "error", "skipped", "incompetent", "inconclusive", "equivalent_candidate"] },
+                  "killing_test": { "type": ["string", "null"], "description": "Test that killed the mutant, if any" }
+                }
+              }
+            }
+          }
+        },
+        "static_analysis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "checks_run", "results"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "checks_run": { "type": "integer", "minimum": 0 },
+            "results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["check_id", "check_name", "status", "details"],
+                "properties": {
+                  "check_id": { "type": "string" },
+                  "check_name": { "type": "string" },
+                  "status": { "type": "string", "enum": ["passed", "failed", "warning", "skipped"] },
+                  "details": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "description": "Verified findings with evidence. Each finding is an observed fact, not an inference.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "finding_id",
+          "category",
+          "severity",
+          "title",
+          "description",
+          "evidence",
+          "reproduction_command",
+          "confidence",
+          "limitations",
+          "status"
+        ],
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Stable unique identifier for this finding"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "observed_failure",
+              "reproduced_failure",
+              "surviving_mutation",
+              "uncovered_behaviour",
+              "candidate_anomaly",
+              "inferred_property",
+              "no_tests_for_source",
+              "no_assertions",
+              "weak_assertions",
+              "multiple_independent_checks",
+              "untested_exception_path",
+              "low_static_coverage",
+              "test_without_source",
+              "syntax_error_in_test"
+            ],
+            "description": "Evidence category"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["critical", "high", "medium", "low", "informational"],
+            "description": "Severity with documented rules"
+          },
+          "title": {
+            "type": "string",
+            "description": "Brief human-readable title"
+          },
+          "description": {
+            "type": "string",
+            "description": "Detailed description of the finding"
+          },
+          "evidence": {
+            "type": "object",
+            "description": "Structured evidence supporting this finding",
+            "additionalProperties": true
+          },
+          "reproduction_command": {
+            "type": "string",
+            "description": "Exact command to reproduce this finding"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["certain", "high", "medium", "low", "speculative"],
+            "description": "Confidence description, not a numeric score"
+          },
+          "limitations": {
+            "type": "string",
+            "description": "Known limitations of this finding"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["new", "reproduced", "dismissed", "fixed"],
+            "description": "Lifecycle status of the finding"
+          }
+        }
+      }
+    },
+    "reproduction_info": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "all_reproducible",
+        "reproduction_rate",
+        "failed_reproductions"
+      ],
+      "properties": {
+        "all_reproducible": {
+          "type": "boolean",
+          "description": "Whether all reported failures were successfully reproduced"
+        },
+        "reproduction_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Fraction of failures that reproduced"
+        },
+        "failed_reproductions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["finding_id", "reason"],
+            "properties": {
+              "finding_id": { "type": "string" },
+              "reason": { "type": "string" }
+            }
+          },
+          "description": "Findings that could not be reproduced"
+        }
+      }
+    },
+    "inconclusive_results": {
+      "type": "array",
+      "description": "Checks that could not reach a definitive conclusion",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check_id", "check_type", "reason", "details"],
+        "properties": {
+          "check_id": { "type": "string" },
+          "check_type": {
+            "type": "string",
+            "enum": ["property_based", "metamorphic", "mutation", "static_analysis", "baseline", "test_analysis"]
+          },
+          "reason": {
+            "type": "string",
+            "enum": ["timeout", "error", "insufficient_data", "oracle_unavailable", "resource_exhausted"]
+          },
+          "details": { "type": "string" }
+        }
+      }
+    },
+    "skipped_checks": {
+      "type": "array",
+      "description": "Checks that were explicitly skipped with reasons",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check_id", "check_type", "reason"],
+        "properties": {
+          "check_id": { "type": "string" },
+          "check_type": {
+            "type": "string",
+            "enum": ["property_based", "metamorphic", "mutation", "static_analysis", "baseline", "test_analysis"]
+          },
+          "reason": {
+            "type": "string",
+            "enum": ["user_disabled", "unsupported_language", "configuration_missing", "resource_limit", "safety_policy", "timeout"]
+          }
+        }
+      }
+    },
+    "runtime_measurements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_duration_seconds",
+        "discovery_duration_seconds",
+        "baseline_duration_seconds",
+        "verification_duration_seconds",
+        "report_generation_duration_seconds",
+        "peak_memory_mb",
+        "cpu_time_seconds",
+        "test_analysis_duration_seconds"
+      ],
+      "properties": {
+        "total_duration_seconds": { "type": "number", "minimum": 0 },
+        "discovery_duration_seconds": { "type": "number", "minimum": 0 },
+        "baseline_duration_seconds": { "type": "number", "minimum": 0 },
+        "verification_duration_seconds": { "type": "number", "minimum": 0 },
+        "report_generation_duration_seconds": { "type": "number", "minimum": 0 },
+        "peak_memory_mb": { "type": "number", "minimum": 0 },
+        "cpu_time_seconds": { "type": "number", "minimum": 0 },
+        "test_analysis_duration_seconds": { "type": "number", "minimum": 0 }
+      }
+    },
+    "evidence_limitations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "untested_areas",
+        "assumptions",
+        "scope_limitations",
+        "false_positive_risk"
+      ],
+      "properties": {
+        "untested_areas": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Code areas or behaviours not exercised by any check"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Assumptions made during verification that could affect results"
+        },
+        "scope_limitations": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Intentional scope boundaries (e.g., 'only mutated functions in module X')"
+        },
+        "false_positive_risk": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "unknown"],
+          "description": "Assessed risk of false positives in this run"
+        }
+      }
+    },
+    "test_suite_analysis": {
+      "type": "object",
+      "description": "Static analysis of test suite structure and quality",
+      "additionalProperties": false,
+      "required": [
+        "test_files",
+        "source_files",
+        "relationships",
+        "statistics",
+        "analysis_duration_seconds",
+        "files_analyzed",
+        "syntax_errors_count"
+      ],
+      "properties": {
+        "test_files": {
+          "type": "array",
+          "description": "Discovered test files with their test functions",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "relative_path", "functions", "classes", "fixtures", "imports", "syntax_errors", "module_docstring"],
+            "properties": {
+              "path": { "type": "string" },
+              "relative_path": { "type": "string" },
+              "functions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name", "file_path", "position", "test_type", "parent_class", "is_parametrized", "parametrize_args", "decorators", "fixtures_used", "assertions", "markers", "is_skipped", "is_expected_failure", "skip_reason", "docstring", "imports"],
+                  "properties": {
+                    "name": { "type": "string" },
+                    "file_path": { "type": "string" },
+                    "position": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["line", "column"],
+                      "properties": {
+                        "line": { "type": "integer" },
+                        "column": { "type": "integer" },
+                        "end_line": { "type": ["integer", "null"] },
+                        "end_column": { "type": ["integer", "null"] }
+                      }
+                    },
+                    "test_type": { "type": "string", "enum": ["function", "class", "method", "fixture", "parametrized"] },
+                    "parent_class": { "type": ["string", "null"] },
+                    "is_parametrized": { "type": "boolean" },
+                    "parametrize_args": { "type": "array", "items": { "type": "string" } },
+                    "decorators": { "type": "array", "items": { "type": "string" } },
+                    "fixtures_used": { "type": "array", "items": { "type": "string" } },
+                    "assertions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["assertion_type", "position", "code_snippet", "description", "confidence"],
+                        "properties": {
+                          "assertion_type": { "type": "string", "enum": ["equality", "inequality", "boolean", "exception", "type", "membership", "snapshot", "none", "unknown"] },
+                          "position": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["line", "column"],
+                            "properties": {
+                              "line": { "type": "integer" },
+                              "column": { "type": "integer" },
+                              "end_line": { "type": ["integer", "null"] },
+                              "end_column": { "type": ["integer", "null"] }
+                            }
+                          },
+                          "code_snippet": { "type": "string" },
+                          "description": { "type": "string" },
+                          "confidence": { "type": "string", "enum": ["certain", "high", "medium", "low", "speculative"] }
+                        }
+                      }
+                    },
+                    "markers": { "type": "array", "items": { "type": "string" } },
+                    "is_skipped": { "type": "boolean" },
+                    "is_expected_failure": { "type": "boolean" },
+                    "skip_reason": { "type": ["string", "null"] },
+                    "docstring": { "type": ["string", "null"] },
+                    "imports": { "type": "array", "items": { "type": "string" } }
+                  }
+                }
+              },
+              "classes": { "type": "array", "items": { "type": "string" } },
+              "fixtures": { "type": "array", "items": { "type": "string" } },
+              "imports": { "type": "array", "items": { "type": "string" } },
+              "syntax_errors": { "type": "array", "items": { "type": "string" } },
+              "module_docstring": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "source_files": {
+          "type": "array",
+          "description": "Discovered source files with their functions and classes",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "relative_path", "module_name", "functions", "classes", "imports", "raises_exceptions", "syntax_errors", "module_docstring"],
+            "properties": {
+              "path": { "type": "string" },
+              "relative_path": { "type": "string" },
+              "module_name": { "type": "string" },
+              "functions": { "type": "array", "items": { "type": "string" } },
+              "classes": { "type": "array", "items": { "type": "string" } },
+              "imports": { "type": "array", "items": { "type": "string" } },
+              "raises_exceptions": { "type": "array", "items": { "type": "string" } },
+              "syntax_errors": { "type": "array", "items": { "type": "string" } },
+              "module_docstring": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "description": "Source-to-test relationships",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source_module", "test_module", "relationship_type", "evidence", "confidence"],
+            "properties": {
+              "source_module": { "type": "string" },
+              "test_module": { "type": "string" },
+              "relationship_type": { "type": "string", "enum": ["confirmed", "heuristic", "unknown"] },
+              "evidence": { "type": "array", "items": { "type": "string" } },
+              "confidence": { "type": "string", "enum": ["certain", "high", "medium", "low", "speculative"] }
+            }
+          }
+        },
+        "statistics": {
+          "type": "object",
+          "description": "Summary statistics from test suite analysis",
+          "additionalProperties": false,
+          "properties": {
+            "source_files": { "type": "integer", "minimum": 0 },
+            "test_files": { "type": "integer", "minimum": 0 },
+            "total_test_functions": { "type": "integer", "minimum": 0 },
+            "total_assertions": { "type": "integer", "minimum": 0 },
+            "functions_with_assertions": { "type": "integer", "minimum": 0 },
+            "functions_without_assertions": { "type": "integer", "minimum": 0 },
+            "parametrized_tests": { "type": "integer", "minimum": 0 },
+            "fixtures": { "type": "integer", "minimum": 0 },
+            "test_classes": { "type": "integer", "minimum": 0 },
+            "relationships_confirmed": { "type": "integer", "minimum": 0 },
+            "relationships_heuristic": { "type": "integer", "minimum": 0 },
+            "relationships_unknown": { "type": "integer", "minimum": 0 },
+            "findings_by_severity": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "critical": { "type": "integer", "minimum": 0 },
+                "high": { "type": "integer", "minimum": 0 },
+                "medium": { "type": "integer", "minimum": 0 },
+                "low": { "type": "integer", "minimum": 0 },
+                "informational": { "type": "integer", "minimum": 0 }
+              }
+            },
+            "findings_by_category": {
+              "type": "object",
+              "additionalProperties": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "analysis_duration_seconds": { "type": "number", "minimum": 0 },
+        "files_analyzed": { "type": "integer", "minimum": 0 },
+        "syntax_errors_count": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

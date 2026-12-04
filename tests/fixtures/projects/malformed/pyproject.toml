@@ -1,0 +1,14 @@
+[build-system
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "malformed-project"
+version = "1.0.0
+description = "A project with malformed pyproject.toml"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["malformed*"]
