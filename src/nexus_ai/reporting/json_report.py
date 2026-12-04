@@ -439,15 +439,7 @@ def write_markdown_report(report: dict[str, Any], output_path: Path) -> None:
             total = mutation_data.get("mutants_generated", 0)
             tested = mutation_data.get("mutants_tested", 0)
 
-        excluded = (
-            timeout
-            + error
-            + invalid
-            + incompetent
-            + inconclusive
-            + equivalent
-            + skipped
-        )
+        excluded = timeout + error + invalid + incompetent + inconclusive + equivalent + skipped
 
         lines.extend(
             [

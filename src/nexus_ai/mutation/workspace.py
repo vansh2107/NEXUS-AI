@@ -6,8 +6,20 @@ import tempfile
 import time
 from contextlib import contextmanager
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
+
+
+def _is_absolute_path(name: str) -> bool:
+    """Whether a path is absolute in either POSIX or Windows syntax.
+
+    An artifact name is untrusted input, so it is checked against both
+    syntaxes and not only against the host's. A POSIX absolute path is
+    not absolute on Windows, and joining it to a prefix would turn it
+    into a relative path there, so a name that is absolute on any
+    platform is rejected everywhere.
+    """
+    return PurePosixPath(name).is_absolute() or PureWindowsPath(name).is_absolute()
 
 
 @dataclass
@@ -192,7 +204,17 @@ class WorkspaceManager:
         Both the mutation id and the artifact name are resolved through
         ``get_workspace_path``, so neither can escape the workspace
         directory.
+
+        The artifact name is checked on its own before it is joined to the
+        artifact directory. An absolute name is rejected outright:
+        joining it to a prefix would otherwise turn it into a relative
+        path on POSIX, where the leading separator is simply treated as
+        another directory name. The name is untrusted input, so it is
+        checked against both path syntaxes and not only the host's.
         """
+        if _is_absolute_path(name):
+            raise ValueError(f"Path traversal attempt detected: {name}")
+
         self.create_artifact_dir(mutation_id)
         artifact_path = self.get_workspace_path(f"artifacts/{mutation_id}/{name}")
         artifact_path.parent.mkdir(parents=True, exist_ok=True)

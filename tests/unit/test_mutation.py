@@ -145,9 +145,7 @@ def test_resumed_campaign_runs_only_the_pending_mutations(tmp_path: Path):
     )
 
     # --- The first campaign is interrupted after its first mutant. ---
-    context = create_execution_context(
-        project_root=project, config=config, session_dir=sessions
-    )
+    context = create_execution_context(project_root=project, config=config, session_dir=sessions)
     executor = MutationExecutor(context)
 
     def stop_after_first(current: int, total: int, mutation_id: str, status: str) -> None:
@@ -217,8 +215,7 @@ def test_a_hanging_mutant_is_a_timeout_not_a_kill(tmp_path: Path):
         encoding="utf-8",
     )
     (project / "tests" / "test_hang.py").write_text(
-        "from src.hang import countdown\n\n\n"
-        "def test_countdown():\n    assert countdown(3) == 3\n",
+        "from src.hang import countdown\n\n\ndef test_countdown():\n    assert countdown(3) == 3\n",
         encoding="utf-8",
     )
 
@@ -231,9 +228,7 @@ def test_a_hanging_mutant_is_a_timeout_not_a_kill(tmp_path: Path):
         operators=["core/ReplaceBinaryOperator_Sub_Add"],
     )
 
-    context = create_execution_context(
-        project_root=project, config=config, session_dir=sessions
-    )
+    context = create_execution_context(project_root=project, config=config, session_dir=sessions)
     executor = MutationExecutor(context)
     summary = executor.execute()
 

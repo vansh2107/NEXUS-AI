@@ -49,6 +49,31 @@ class TestDiscoveryFixtures:
         assert discovery.has_tests is True
         assert discovery.python_file_count > 0
 
+    def test_flat_layout_does_not_treat_the_test_directory_as_source(self) -> None:
+        """The test directory holds Python files but is not a package.
+
+        The flat-layout scan looks for Python packages at the project
+        root, and a ``tests`` directory qualifies by that test. It must
+        be excluded, or the test suite's own files are mutated.
+        """
+        project_path = FIXTURES_ROOT / "flat_layout"
+
+        discovery = discover_project(project_path, Config())
+
+        # The names are compared, not the full paths: the fixture itself
+        # lives under a directory called "tests".
+        assert all(d.name != "tests" for d in discovery.source_dirs)
+        assert all(d.name != "test" for d in discovery.source_dirs)
+        assert [d.name for d in discovery.source_dirs] == ["flatpkg"]
+
+    def test_flat_layout_source_dirs_are_deterministic(self) -> None:
+        """Discovery must not depend on the order the filesystem lists."""
+        project_path = FIXTURES_ROOT / "flat_layout"
+
+        discovery = discover_project(project_path, Config())
+
+        assert discovery.source_dirs == sorted(discovery.source_dirs)
+
     def test_no_tests_discovery(self) -> None:
         """Test discovery of project with no tests."""
         project_path = FIXTURES_ROOT / "no_tests"

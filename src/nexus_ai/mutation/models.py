@@ -179,10 +179,7 @@ class MutationSummary:
     @property
     def accounted(self) -> int:
         """Number of mutations accounted for by the outcome counters."""
-        return sum(
-            getattr(self, counter)
-            for counter in STATUS_COUNTER_FIELDS.values()
-        )
+        return sum(getattr(self, counter) for counter in STATUS_COUNTER_FIELDS.values())
 
     @property
     def executed(self) -> int:

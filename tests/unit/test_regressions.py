@@ -361,6 +361,31 @@ class TestArtifactPathTraversalIsBlocked:
 
         assert manager.read_artifact("mut-1", "output.txt") == b"hello"
 
+    @pytest.mark.parametrize(
+        "name",
+        [
+            "/tmp/nexus_evil/outside.txt",
+            "C:/Windows/evil.txt",
+            "C:\\Windows\\evil.txt",
+        ],
+    )
+    def test_mutation_workspace_rejects_foreign_absolute_names(
+        self, tmp_path: Path, name: str
+    ) -> None:
+        """An absolute name is rejected in either path syntax.
+
+        The artifact name is untrusted input, so it is checked against
+        both the POSIX and the Windows syntax. A POSIX absolute path is
+        not absolute on Windows, and joining it to a prefix would turn it
+        into a relative path there, so a name that is absolute on any
+        platform must be rejected everywhere.
+        """
+        manager = WorkspaceManager(project_root=tmp_path, source_dirs=[tmp_path / "src"])
+        manager.initialize()
+
+        with pytest.raises(ValueError, match="traversal"):
+            manager.write_artifact("mut-1", name, b"payload")
+
 
 class TestWorkspaceCleanupRespectsOwnership:
     """Cleanup must not delete a directory the user supplied."""
@@ -960,9 +985,7 @@ class TestMutationSessionResume:
             ],
             total_discovered=1,
         )
-        persistence.create_session(
-            "s1", tmp_path, MutationTestConfig(), plan
-        )
+        persistence.create_session("s1", tmp_path, MutationTestConfig(), plan)
 
         context = create_execution_context(
             project_root=tmp_path,
@@ -1366,17 +1389,13 @@ class TestMutationOutcomeAccounting:
         persistence = create_persistence_layer(tmp_path)
         from nexus_ai.mutation.models import MutationTestConfig
 
-        persistence.create_session(
-            "s1", tmp_path, MutationTestConfig(), None
-        )
+        persistence.create_session("s1", tmp_path, MutationTestConfig(), None)
         for mutation_id, status in (
             ("m1", MutationStatus.KILLED),
             ("m2", MutationStatus.INCOMPETENT),
             ("m3", MutationStatus.INVALID),
         ):
-            persistence.save_result(
-                "s1", MutationResult(mutation_id=mutation_id, status=status)
-            )
+            persistence.save_result("s1", MutationResult(mutation_id=mutation_id, status=status))
 
         summary = persistence.get_session_summary("s1")
 

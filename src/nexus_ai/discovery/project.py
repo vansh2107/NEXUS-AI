@@ -159,6 +159,10 @@ def _detect_project_type(
     # Check for flat layout (package at root)
     for item_path in root.iterdir():
         if item_path.is_dir() and not item_path.name.startswith("."):
+            # A test directory holds Python files but is not a source
+            # directory, so it must not be mistaken for a package.
+            if item_path.name in ("tests", "test"):
+                continue
             # Check if it looks like a Python package
             if (item_path / "__init__.py").exists() or any(item_path.glob("*.py")):
                 source_dirs.append(item_path)
@@ -170,6 +174,10 @@ def _detect_project_type(
             test_dirs.append(test_path)
 
     if source_dirs:
+        # The order of root.iterdir() is filesystem dependent, so the
+        # source directories are sorted to keep discovery deterministic
+        # across platforms.
+        source_dirs.sort()
         return ProjectType.FLAT_LAYOUT, source_dirs, test_dirs
 
     return ProjectType.UNKNOWN, [], []
